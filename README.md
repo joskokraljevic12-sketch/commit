@@ -1,50 +1,37 @@
-# Welcome to your Expo app 👋
+# My Notes
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native aplikacija izrađena pomoću Expo-a i Supabasea. Omogućuje anonimno povezivanje korisnika, spremanje višerednih bilješki u bazu podataka i njihovo ponovno učitavanje nakon ponovnog otvaranja.
 
-## Get started
+## Pokretanje
 
-1. Install dependencies
+1. Instaliraj Node.js i VS Code.
+2. Instaliraj pakete:
 
    ```bash
    npm install
+   npx expo install --fix
    ```
 
-2. Start the app
+3. U Supabase Dashboardu napravi projekt.
+4. U SQL Editoru pokreni sadržaj datoteke `supabase/schema.sql` (samo jednom, ako tablica `notes` još ne postoji).
+5. Uključi `Authentication → Sign In / Providers → Anonymous → Allow anonymous sign-ins`.
+6. Kopiraj `.env.example` u `.env` i unesi Project URL i Publishable key.
+7. Pokreni aplikaciju u pregledniku:
 
    ```bash
-   npx expo start
+   npx expo start --web --clear
    ```
 
-In the output, you'll find options to open the app in a
+## Sigurnost
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Koristi samo Supabase Publishable key. Nikada ne stavljaj `secret` ili `service_role` ključ u aplikaciju. Stvarna `.env` datoteka ne smije se uploadati na GitHub.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Struktura
 
-## Get a fresh project
+- `src/app/index.tsx` – zaslon, spremanje i učitavanje bilješki.
+- `src/app/_layout.tsx` – Expo Router raspored.
+- `lib/supabase.ts` – Supabase klijent i trajanje sesije.
+- `supabase/schema.sql` – tablica `notes` i RLS pravilo.
+- `.env.example` – predložak postavki.
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Više uputa nalazi se u ovoj datoteci i u `supabase/schema.sql`.
